@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="\static\css\create_post.css">
+</head>
+
+<body>
+    <h1>This page is about to create new post</h1>
+
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+    {% for message in messages %}
+    {{ message }}
+    {% endfor %}
+    {% endif %}
+    {% endwith %} 
+    
+    <div class="main-container">
+        <form action="{% if update_post %}/edit-post/{{update_post.post_id}}{% else %}/create-post{% endif %}" method="POST">
+            <h2>{% if update_post %}Update Post{% else %}create New Post{% endif %}</h2><br>
+            <div class="input-group">
+                <label for="title">Title</label><br>
+                <input type="text" id="title" name="title" value="{{ request.form.title or (update_post.title if update_post else '') }}">
+                <p id="warning-title"></p>
+            </div><br>
+
+            <div class="input-group">
+                <label for="content">Content</label><br>
+                <!-- <input type="text" id="content" name="content"> -->
+                <textarea name="content" id="content" cols="20" rows="5">{{ request.form.content or (update_post.content if update_post else '') }}</textarea>
+                <p id="warning-content"></p>
+            </div><br>
+
+            <div class="input-group">
+                <label for="author">Author</label><br>
+                <input type="text" id="author" name="author" value="{{ request.form.author or (update_post.author if update_post else '') }}">
+                <p id="warning-author"></p>
+            </div><br>
+            <input type="submit" value="{% if update_post %}Update Post{% else %}Create Post{% endif %}" onclick="return validateform()">
+            <div class="posts-link"><a href="/posts">See All Posts</a></div>
+        </form>
+    </div>
+    <script src="\static\js\create_post.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,32 @@
+# =========================
+# Virtual Environment
+# =========================
+env_blog/
+venv/
+env/
+.venv/
+
+# =========================
+# Python cache files
+# =========================
+__pycache__/
+*.pyc
+*.pyo
+
+# =========================
+# Environment variables
+# =========================
+.env
+
+# =========================
+# Flask / runtime
+# =========================
+instance/
+*.log
+
+# =========================
+# Editor / OS files
+# =========================
+.vscode/
+.DS_Store
+Thumbs.db
