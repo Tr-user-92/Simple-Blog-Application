@@ -146,7 +146,7 @@ def edit_post(post_id):
         """
         cursor.execute(update_query,(title,content,author,post_id))
         conn.commit()
-        
+
         cursor.close()
         conn.close()
         
@@ -159,7 +159,5 @@ def edit_post(post_id):
         
     return render_template("create_post.html",update_post=post_data)    
 
-
 if __name__=="__main__":
     app.run(debug=True,port=8000)
-    
