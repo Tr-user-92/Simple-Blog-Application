@@ -3,12 +3,6 @@ from helper.db_connection import get_db_connection
 app=Flask(__name__)
 app.secret_key="asd34!B@Y^%$%^T"
 
-
-# @app.route("/")
-# def index():
-#     render_template("create_post.html")
-
-
 @app.route("/")
 @app.route("/create-post",methods=["POST","GET"])
 def create_post():
